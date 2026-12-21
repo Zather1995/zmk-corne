@@ -15,14 +15,14 @@
 
 // An object-like macro keeps the literal # outside MAKE_HRM.
 #define CORNE_BINDING_CELLS #binding-cells
-#define MAKE_HRM(LABEL, NODE, HOLD, SIDE)                        \
+#define MAKE_HRM(LABEL, NODE, HOLD, SIDE, IDLE)                  \
     LABEL: NODE {                                                \
         compatible = "zmk,behavior-hold-tap";                    \
         CORNE_BINDING_CELLS = <2>;                               \
         flavor = "balanced";                                     \
         tapping-term-ms = <280>;                                 \
         quick-tap-ms = <175>;                                    \
-        require-prior-idle-ms = <150>;                           \
+        require-prior-idle-ms = <IDLE>;                          \
         bindings = <HOLD>, <&kp>;                                \
         hold-trigger-key-positions = <SIDE HRM_THUMBS>;          \
         hold-trigger-on-release;                                 \
@@ -43,11 +43,11 @@
         MAKE_THUMB(thmt, thumb_mod_tap,   &kp)
         MAKE_THUMB(thlt, thumb_layer_tap, &mo)
 
-        MAKE_HRM(hml, homerow_left,  &kp, HRM_RIGHT)
-        MAKE_HRM(hmr, homerow_right, &kp, HRM_LEFT)
+        MAKE_HRM(hml, homerow_left,  &kp, HRM_RIGHT, 100)
+        MAKE_HRM(hmr, homerow_right, &kp, HRM_LEFT, 100)
         // S and L hold the Symbols layer.
-        MAKE_HRM(hsl, symbol_left,   &mo, HRM_RIGHT)
-        MAKE_HRM(hsr, symbol_right,  &mo, HRM_LEFT)
+        MAKE_HRM(hsl, symbol_left,   &mo, HRM_RIGHT, 0)
+        MAKE_HRM(hsr, symbol_right,  &mo, HRM_LEFT, 0)
     };
 
     conditional_layers {
